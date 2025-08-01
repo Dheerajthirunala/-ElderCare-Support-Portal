@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElderCare Support Portal - Launcher</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            margin: 0 0 1rem 0;
+            font-size: 2rem;
+        }
+        p {
+            margin: 0 0 2rem 0;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        .button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 0.5rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .instructions {
+            margin-top: 2rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+        .instructions li {
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">❤️</div>
+        <h1>ElderCare Support Portal</h1>
+        <p>Welcome to the ElderCare Support Portal launcher. Click the button below to start the application.</p>
+        
+        <button class="button" onclick="startApplication()">🚀 Start Application</button>
+        <button class="button" onclick="openInBrowser()">🌐 Open in Browser</button>
+        
+        <div class="status" id="status">
+            <strong>Status:</strong> Ready to start
+        </div>
+        
+        <div class="instructions">
+            <h3>Quick Start Instructions:</h3>
+            <ol>
+                <li>Click "Start Application" to launch the development server</li>
+                <li>Wait for the server to start (usually takes 10-30 seconds)</li>
+                <li>Click "Open in Browser" to view the application</li>
+                <li>The application will be available at: <strong>http://localhost:5173</strong></li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function startApplication() {
+            const status = document.getElementById('status');
+            status.innerHTML = '<strong>Status:</strong> Starting development server...';
+            
+            // Try to start the application using different methods
+            try {
+                // Method 1: Try to run the batch file
+                const batchFile = 'start.bat';
+                if (confirm('This will open a command prompt to start the server. Continue?')) {
+                    window.open(batchFile, '_blank');
+                    status.innerHTML = '<strong>Status:</strong> Command prompt opened. Check the terminal for server status.';
+                }
+            } catch (error) {
+                status.innerHTML = '<strong>Status:</strong> Error starting application. Please run "npm run dev" manually.';
+                console.error('Error:', error);
+            }
+        }
+        
+        function openInBrowser() {
+            const url = 'http://localhost:5173';
+            window.open(url, '_blank');
+        }
+        
+        // Check if the application is already running
+        function checkServerStatus() {
+            fetch('http://localhost:5173')
+                .then(response => {
+                    if (response.ok) {
+                        document.getElementById('status').innerHTML = '<strong>Status:</strong> ✅ Server is running!';
+                    }
+                })
+                .catch(error => {
+                    // Server is not running, which is expected
+                });
+        }
+        
+        // Check server status every 5 seconds
+        setInterval(checkServerStatus, 5000);
+        
+        // Initial check
+        setTimeout(checkServerStatus, 2000);
+    </script>
+</body>
+</html> 
